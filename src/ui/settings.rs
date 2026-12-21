@@ -1840,7 +1840,7 @@ fn about(app: &mut App, ui: &mut egui::Ui) {
         ui.vertical(|ui| {
             theme::text(
                 ui,
-                format!("CORA CRM 1.0 (base ZapFast {})", env!("CARGO_PKG_VERSION")),
+                format!("CORA CRM 1.0.1 (base ZapFast {})", env!("CARGO_PKG_VERSION")),
                 theme::semibold(16.0),
                 palette.text,
             );

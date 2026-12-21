@@ -73,10 +73,20 @@ image = { version = "0.25", default-features = false, features = ["jpeg", "png",
 # never NACKs (#1783), dropping video queued before the relay allocates
 # (#1782), interleaved video FEC against burst loss (#1789), video timed from
 # capture so a peer can lip-sync it (#1790), and the native relay RTC stack on
-# 0.21.1 (#1847). Back to crates.io once released. `voip` is the call stack:
-# signaling, the sans-IO media engine with MLOW and libopus codecs, and the
-# native UDP relay transport.
-whatsapp-rust = { git = "https://github.com/oxidezap/whatsapp-rust", rev = "e634d245f71d66e2ae55f79ef714c4ca01615ed8", default-features = false, features = ["sqlite-storage", "tokio-transport", "tokio-runtime", "ureq-client", "tokio-native", "voip"] }
+# 0.21.1 (#1847). It also carries the recovery for companion identity checks
+# that #1836 made fail closed: a stale stored primary identity is recovered
+# (#1864, #1866, #1868), kept across PN/LID migration (#1869), and an
+# unverifiable companion message asks for a retry instead of being dropped
+# (#1870, #1880, #1883); ZapFast #1052. Since 0.8.0 it decodes MLow's low-rate
+# frames (#2067), holds the peer's last video rotation (#2161), keeps pictures
+# the depacketizer was splitting or dropping (#2162), and leaves a Bot
+# placeholder for a bot reply it cannot open (#2163). Timestamps are its own
+# `Timestamp` instead of chrono (#1926), and protobuf encoding is
+# `waproto::protobuf` instead of Buffa (#2122). Without default features the
+# TLS adapters need `ring` named. Back to crates.io once released. `voip` is
+# the call stack: signaling, the sans-IO media engine with MLOW and libopus
+# codecs, and the native UDP relay transport.
+whatsapp-rust = { git = "https://github.com/oxidezap/whatsapp-rust", rev = "8d17998a49e08ffbc3d7ff24ba0df88819928572", default-features = false, features = ["sqlite-storage", "tokio-transport", "tokio-runtime", "ureq-client", "tokio-native", "voip", "ring"] }
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros", "fs", "net", "io-util"] }
 # Queue between the call's audio streams and the engine.
 async-channel = "2.5"

@@ -14,7 +14,7 @@ pub(super) fn definition(message: &wa::Message) -> Option<&wa::message::PollCrea
 }
 
 fn secret(message: &wa::Message) -> Option<&[u8]> {
-    let base = message.get_base_message();
+    let base = message.base_message();
     message
         .message_context_info
         .as_option()
@@ -259,7 +259,7 @@ impl Worker {
         };
         if let Some(poll) = raw
             .as_ref()
-            .and_then(|raw| definition(raw.get_base_message()))
+            .and_then(|raw| definition(raw.base_message()))
         {
             state.selectable = poll.selectable_options_count.unwrap_or(0) as usize;
         }
